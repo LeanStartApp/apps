@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Delete Your Data | Volume Button+</title>
+  <style>
+    :root {
+      --ink: #17233d;
+      --secondary: #4b5a73;
+      --blue: #254fd1;
+      --rule: #dce2ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fbfcff;
+      color: #303f58;
+      font: 1.0625rem/1.7 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--blue); text-underline-offset: .2em; }
+    .action { display:inline-flex; align-items:center; min-height:3rem; padding:.65rem 1.35rem; background:var(--blue); color:#fff; border-radius:2rem; font-size:1rem; line-height:1.4; font-weight:650; text-decoration:none; text-align:center; }
+    .action:hover { color:white; background:#173ca9; }
+    .action::after { content:""; margin-left:.65rem; width:1.05rem; height:.95rem; flex:0 0 auto; background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='2' y='4' width='20' height='16' rx='3'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E"); }
+    a:hover { color: #123082; text-decoration-thickness: .12em; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    .skip { position: absolute; top: -10rem; left: 1rem; padding: .6rem 1rem; background: white; }
+    .skip:focus { top: 1rem; }
+    .wrap { width: calc(100% - 3rem); max-width: 66rem; margin-inline: auto; }
+    header { background: white; border-bottom: 1px solid var(--rule); }
+    header .wrap, .brand, .pages, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { gap: .8rem; padding-block: 1.1rem; color: var(--ink); font-size: 1.25rem; font-weight: 650; letter-spacing: -.035em; }
+    .brand svg { flex: none; border-radius: 28%; overflow: hidden; }
+    .pages { align-self: stretch; gap: 2rem; font-size: .9375rem; font-weight: 550; }
+    .pages a {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      min-height: 3rem;
+      color: var(--secondary);
+      text-decoration: none;
+      padding-top: 3px;
+      border-bottom: 3px solid transparent;
+    }
+    .pages a:hover, .pages [aria-current] { color: var(--blue); }
+    .pages [aria-current] { border-color: currentColor; font-weight: 650; }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16rem;
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+      padding-block: 3.75rem 4.5rem;
+    }
+    h1, h2, h3, strong { color: var(--ink); }
+    h1, h2, h3 { margin: 0; line-height: 1.25; font-weight: 650; text-wrap: balance; }
+    h1 { font-size: clamp(2.125rem, 4.1vw, 2.875rem); line-height: 1.13; letter-spacing: -.045em; }
+    h2 { font-size: 1.625rem; letter-spacing: -.025em; }
+    h3 { font-size: 1.1875rem; letter-spacing: -.01em; margin-top: 1.7rem; }
+    p, ol, ul { margin: .9rem 0 0; }
+    ul, ol { padding-left: 1.45rem; }
+    li { padding-left: .25rem; }
+    li + li { margin-top: .6rem; }
+    li::marker { color: var(--blue); font-weight: 650; }
+    .updated { margin: 0 0 .8rem; color: var(--blue); font-size: .875rem; font-weight: 600; }
+    .lead { font-size: 1.1875rem; line-height: 1.6; margin-top: 1.1rem; }
+    section { margin-top: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--rule); scroll-margin-top: .75rem; }
+    .contents { font-size: .9375rem; line-height: 1.4; }
+    .contents a { display: block; padding: .6rem .75rem; color: var(--secondary); text-decoration: none; border-radius: .75rem; }
+    .contents a:hover, .contents a:focus-visible { background: #eaf0ff; color: var(--blue); }
+    aside {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+      border-left: 1px solid var(--rule);
+      padding: .3rem .4rem .3rem 1rem;
+    }
+    aside strong { display: block; padding: 0 .75rem .5rem; }
+    details { display: none; }
+    footer { gap: 1rem; padding-block: 1.75rem; color: var(--secondary); border-top: 1px solid var(--rule); font-size: .875rem; }
+    footer span { display: inline-block; margin-right: 1rem; }
+    footer a { flex: none; padding-block: .6rem; }
+
+    @media (max-width: 56rem) {
+      .wrap { max-width: 45rem; }
+      main { display: block; padding-block: 2.5rem 3rem; }
+      aside { display: none; }
+      details { display: block; margin-top: 1.5rem; border-radius: 1rem; background: #edf2ff; }
+      summary { padding: .95rem 1rem; font-weight: 600; color: var(--blue); cursor: pointer; }
+      details nav { padding: 0 .5rem .5rem; }
+      details a { min-height: 2.75rem; }
+    }
+    @media (max-width: 38rem) {
+      body { font-size: 1rem; }
+      .wrap { width: calc(100% - 2.5rem); }
+      header .wrap { flex-direction: column; align-items: start; }
+      .brand { padding-block: 1rem .15rem; font-size: 1.125rem; gap: .625rem; }
+      .brand svg { width: 36px; height: 36px; }
+      .pages { font-size: .875rem; gap: .5rem; }
+      main { padding-block: 2rem 2.5rem; }
+      h2 { font-size: 1.4rem; }
+      h3 { font-size: 1.125rem; }
+      .lead { font-size: 1.0625rem; margin-top: .875rem; }
+      section { margin-top: 1.75rem; padding-top: 1.625rem; }
+      footer { padding-block: 1rem; flex-wrap: wrap; gap: .25rem; }
+    }
+    @media print {
+      body { font-size: 11pt; line-height: 1.45; background: white; color: black; }
+      .wrap { width: 100%; max-width: none; }
+      .skip, .pages, aside, details, footer a { display: none; }
+      main { display: block; padding-block: 1rem; }
+      .brand { padding-block: .6rem; }
+      h1 { font-size: 22pt; }
+      h2 { font-size: 16pt; }
+      h3, .lead { font-size: 12pt; }
+      h1, h2, h3, .updated { break-after: avoid; }
+      section { margin-top: 1rem; padding-top: .5rem; }
+      p, li { orphans: 3; widows: 3; }
+      a { color: inherit; }
+      .action { display:inline; background:none; color:inherit; padding:0; }
+      .action::after { display:none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <div class="wrap">
+      <div class="brand">
+        <svg aria-hidden="true" width="42" height="42" viewBox="18 18 72 72">
+          <path fill="#2556db" d="M0 0H108V108H0Z"/>
+          <path fill="#3368f2" d="M0 0H108V21C54 18 42 77 0 80Z"/>
+          <path fill="#497ffc" d="M0 0H85C50 8 40 47 0 55Z"/>
+          <path fill="#1c43b7" d="M12 108C53 95 67 49 108 50V108Z"/>
+          <path fill="#fff" d="M25 49Q25 44 30 44H35Q37 44 39 42.4L51.3 32Q54.6 29.1 57.5 31Q59 32.2 59 35V73Q59 77 55.8 77.75Q53.7 78.2 51.3 76L39 65.6Q37 64 35 64H30Q25 64 25 59Z"/>
+          <rect x="63" y="33.55" width="20.5" height="40.9" rx="10.25" fill="#8ffadf"/>
+          <path d="M73.25 40.52V49.78M68.62 45.15H77.88M68.62 63.6H77.88" stroke="#112d73" stroke-width="4.24" stroke-linecap="round"/>
+        </svg>
+        Volume Button+
+      </div>
+      <nav class="pages" aria-label="Documents">
+        <a href="policy.html">Privacy</a>
+        <a href="eula.html">License</a>
+        <a href="deletion.html" aria-current="page">Data deletion</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="content">
+    <div>
+      <p class="updated">Updated <time datetime="2026-12-19">December 19, 2026</time></p>
+      <h1>Delete Your Data</h1>
+      <p class="lead">Volume Button+ has no sign-in or user account. You can erase settings on your phone yourself. To request deletion of information already sent to Lean StartApp, email us even if you have uninstalled the app.</p>
+    </div>
+
+    <aside class="contents">
+      <strong>On this page</strong>
+      <nav aria-label="On this page">
+        <a href="#request">Request deletion by email</a>
+        <a href="#phone">Erase data on your phone</a>
+        <a href="#future">Change future collection</a>
+        <a href="#retention">What we can remove</a>
+      </nav>
+    </aside>
+    <details class="contents">
+      <summary>On this page</summary>
+      <nav aria-label="On this page">
+        <a href="#request">Request deletion by email</a>
+        <a href="#phone">Erase data on your phone</a>
+        <a href="#future">Change future collection</a>
+        <a href="#retention">What we can remove</a>
+      </nav>
+    </details>
+
+    <div>
+      <section id="request">
+        <h2>Request deletion by email</h2>
+        <p><a class="action" href="mailto:gosomatu@gmail.com?subject=Volume%20Button%2B%20data%20deletion%20request&amp;body=Please%20delete%20the%20following%20Volume%20Button%2B%20data%20you%20can%20identify%3A%20%0D%0A%0D%0AApproximate%20dates%20%28if%20known%29%3A%20">Request data deletion</a></p>
+        <p>This opens a draft in your email app. Review it and press <strong>Send</strong> to submit your request. If the link does not open, write to <a href="mailto:gosomatu@gmail.com">gosomatu@gmail.com</a> with the subject <strong>Volume Button+ data deletion request</strong>.</p>
+        <p>Tell us which information you want removed and the approximate dates, if known. For an earlier support conversation, reply from the same email address or give the subject of the thread. You can ask about app analytics separately.</p>
+        <p>Please do not send passwords, ID documents, advertising IDs or private screenshots. We will ask for the minimum additional information needed if we cannot verify or locate a record.</p>
+      </section>
+
+      <section id="phone">
+        <h2>Erase data on your phone</h2>
+        <ol>
+          <li>Open Android <strong>Settings → Apps</strong>. If needed, tap <strong>See all apps</strong>.</li>
+          <li>Select <strong>Volume Button+</strong>. Its Android package name is <strong>volumebutton.plus</strong>.</li>
+          <li>Tap <strong>Storage &amp; cache</strong> or <strong>Storage</strong>. Choose <strong>Clear storage</strong> or <strong>Clear data</strong> and confirm. Clearing the cache alone keeps your saved preferences.</li>
+        </ol>
+        <p>This resets the app’s saved button position and appearance, volume preferences, setup state, local consent choices and stored referral and counting records. To remove the app as well, choose <strong>Uninstall</strong> in App info.</p>
+        <p>Clearing storage does not restore earlier system volume levels or necessarily revoke special access. Review sound levels, Display over other apps, Do Not Disturb access and battery settings in Android if you want to change them.</p>
+      </section>
+
+      <section id="future">
+        <h2>Change future collection</h2>
+        <p>To keep using the app without optional analytics, open <strong>Volume Button+ → Settings</strong> and switch off <strong>Share app analytics</strong>. To review advertising choices, use <strong>Ad privacy options</strong> when shown. These settings are independent.</p>
+        <p>Changing a preference, clearing storage or uninstalling the app does not by itself delete data previously sent to a service provider.</p>
+      </section>
+
+      <section id="retention">
+        <h2>What we can remove</h2>
+        <p>We review requests for identifiable records we control, such as support emails and attachments. We delete or de-identify records we can match unless we need to keep them for a legal obligation, security, dispute resolution or to document the request. We will tell you if we cannot complete part of the request and why.</p>
+        <p>Analytics records use app identifiers. We may be unable to connect an installation to your email. Reports that combine many installations may no longer identify a particular one.</p>
+        <p>Google manages information associated with its own services and accounts. You can review <a href="https://myactivity.google.com/">Google My Activity</a> and <a href="https://myadcenter.google.com/">My Ad Center</a>. Our <a href="policy.html#retention">Privacy Policy</a> explains how long different records may remain.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <div><span>Volume Button+ by Lean StartApp</span> volumebutton.plus</div>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
